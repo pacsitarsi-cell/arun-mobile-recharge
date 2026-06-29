@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अरुण मोबाइल रिचार्ज एवं पेमेंट सेवा</title>
+    <!-- Google Fonts & FontAwesome for Premium Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --whatsapp-color: #25d366;
+            --whatsapp-hover: #1ebd54;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --text-dark: #1f2937;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 480px;
+            margin: 0 auto 2rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            color: var(--text-dark);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            font-size: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4b5563;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #f9fafb;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        }
+
+        input:focus + i, select:focus + i {
+            color: var(--primary-color);
+        }
+
+        /* Modern Payment Box */
+        .payment-box {
+            background: linear-gradient(145deg, #fffbeb, #fef3c7);
+            border: 2px dashed #f59e0b;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 2rem 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .payment-box h3 {
+            margin: 0 0 0.5rem 0;
+            color: #b45309;
+            font-size: 1.2rem;
+        }
+
+        .payment-box p {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .qr-code-container {
+            background: white;
+            padding: 12px;
+            width: 180px;
+            height: 180px;
+            margin: 15px auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-code-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .upi-id-wrapper {
+            margin-top: 10px;
+        }
+
+        .upi-id {
+            background: #fff;
+            padding: 6px 14px;
+            border: 1px solid #fcd34d;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #d97706;
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Glassmorphism Submit Button */
+        .btn-submit {
+            width: 100%;
+            background-color: var(--whatsapp-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>डिजिटल बाछखाल रिचार्ज केंद्र</h1>
+        <p>घर बैठे मोबाइल रिचार्ज करवाएं और ऑनलाइन पेमेंट करें</p>
+    </header>
+
+    <div class="container">
+        <h2><i class="fa-solid fa-bolt" style="color: #f59e0b; margin-right: 8px;"></i>रिचार्ज ऑर्डर फॉर्म</h2>
+        <form id="rechargeForm">
+            
+            <!-- Grahak ka Naam -->
+            <div class="form-group">
+                <label for="name">आपका नाम (Your Name):</label>
+                <div class="input-wrapper">
+                    <input type="text" id="name" placeholder="अपना नाम लिखें" required>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="form-group">
+                <label for="phone">रिचार्ज करने वाला मोबाइल नंबर:</label>
+                <div class="input-wrapper">
+                    <input type="tel" id="phone" pattern="[0-9]{10}" placeholder="10 अंकों का नंबर" maxlength="10" required>
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+            </div>
+
+            <!-- SIM Company -->
+            <div class="form-group">
+                <label for="operator">कंपनी (SIM Operator):</label>
+                <div class="input-wrapper">
+                    <select id="operator" required>
+                        <option value="">Chunyein...</option>
+                        <option value="Jio">Jio (जियो)</option>
+                        <option value="Airtel">Airtel (एयरटेल)</option>
+                        <option value="Vi">Vi (आईडिया-वोडाफोन)</option>
+                        <option value="BSNL">BSNL (बीएसएनएल)</option>
+                    </select>
+                    <i class="fa-solid fa-sim-card"></i>
+                </div>
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+                <label for="amount">रिचार्ज राशि (Amount ₹):</label>
+                <div class="input-wrapper">
+                    <input type="number" id="amount" placeholder="जैसे: 239, 299" oninput="updateQRCode()" required>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+            </div>
+
+            <!-- PAYMENT SECTION -->
+            <div class="payment-box">
+                <h3><i class="fa-solid fa-wallet"></i> ऑनलाइन पेमेंट करें</h3>
+                <p>रिचार्ज राशि डालने के बाद नीचे दिए गए QR कोड को स्कैन करके पेमेंट करें।</p>
+                
+                <!-- Dynamic QR Code Container -->
+                <div class="qr-code-container">
+                    <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=arunbagwan31@ybl%26pn=Arun%26cu=INR" alt="QR Code">
+                </div>
+                
+                <div class="upi-id-wrapper">
+                    <p style="margin: 5px 0; font-size: 0.8rem;">या इस UPI ID पर पैसे भेजें:</p>
+                    <span class="upi-id">arunbagwan31@ybl</span>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="button" class="btn-submit" onclick="sendOrder()">
+                <span>Payment कर दिया, ऑर्डर भेजें</span>
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
+            </button>
+        </form>
+    </div>
+
+    <footer>
+        <p>© 2026 arun mobile ऑनलाइन सर्विसेज</p>
+    </footer>
+
+    <script>
+        // Automatic Dynamic QR Generator
+        function updateQRCode() {
+            var amount = document.getElementById('amount').value;
+            var qrImg = document.getElementById('qrImage');
+            var upiId = "arunbagwan31@ybl";
+            var name = "Arun";
+            
+            if(amount > 0) {
+                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=" + upiId + "%26pn=" + encodeURIComponent(name) + "%26am=" + amount + "%26cu=INR";
+            } else {
+                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=" + upiId + "%26pn=" + encodeURIComponent(name) + "%26cu=INR";
+            }
+        }
+
+        function sendOrder() {
+            var myWhatsAppNumber = "917067974092"; 
+
+            var name = document.getElementById('name').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var operator = document.getElementById('operator').value;
+            var amount = document.getElementById('amount').value.trim();
+
+            // Simple validations
+            if(name == "" || phone == "" || operator == "" || amount == "") {
+                alert("कृपया सभी जानकारी सही-सही भरें!");
+                return;
+            }
+
+            if(phone.length !== 10 || isNaN(phone)) {
+                alert("कृपया वैध 10 अंकों का मोबाइल नंबर दर्ज करें!");
+                return;
+            }
+
+            var textMessage = "*नया रिचार्ज ऑर्डर (Paid) आया है!* 💸%0A%0A" +
+                "*नाम:* " + name + "%0A" +
+                "*मोबाइल नंबर:* " + phone + "%0A" +
+                "*कंपनी (SIM):* " + operator + "%0A" +
+                "*रिचार्ज अमाउंट:* ₹" + amount + "%0A%0A" +
+                "✅ _Grahak ne online payment kar diya hai. Kripya apna bank account check karke recharge karein!_";
+
+            var whatsappUrl = "https://api.whatsapp.com/send?phone=" + myWhatsAppNumber + "&text=" + textMessage;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+</body>
+</html>
