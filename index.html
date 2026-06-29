@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>अरुण मोबाइल रिचार्ज एवं पेमेंट सेवा</title>
-    <!-- Google Fonts & FontAwesome for Premium Look -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -118,7 +117,11 @@
             color: var(--primary-color);
         }
 
-        /* Modern Payment Box */
+        /* file input custom styling */
+        input[type="file"] {
+            padding: 12px 12px 12px 45px;
+        }
+
         .payment-box {
             background: linear-gradient(145deg, #fffbeb, #fef3c7);
             border: 2px dashed #f59e0b;
@@ -176,7 +179,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Glassmorphism Submit Button */
         .btn-submit {
             width: 100%;
             background-color: var(--whatsapp-color);
@@ -202,10 +204,6 @@
             box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
         }
 
-        .btn-submit:active {
-            transform: translateY(0);
-        }
-
         footer {
             text-align: center;
             padding: 1rem;
@@ -226,7 +224,6 @@
         <h2><i class="fa-solid fa-bolt" style="color: #f59e0b; margin-right: 8px;"></i>रिचार्ज ऑर्डर फॉर्म</h2>
         <form id="rechargeForm">
             
-            <!-- Grahak ka Naam -->
             <div class="form-group">
                 <label for="name">आपका नाम (Your Name):</label>
                 <div class="input-wrapper">
@@ -235,7 +232,6 @@
                 </div>
             </div>
 
-            <!-- Mobile Number -->
             <div class="form-group">
                 <label for="phone">रिचार्ज करने वाला मोबाइल नंबर:</label>
                 <div class="input-wrapper">
@@ -244,7 +240,6 @@
                 </div>
             </div>
 
-            <!-- SIM Company -->
             <div class="form-group">
                 <label for="operator">कंपनी (SIM Operator):</label>
                 <div class="input-wrapper">
@@ -259,7 +254,6 @@
                 </div>
             </div>
 
-            <!-- Amount -->
             <div class="form-group">
                 <label for="amount">रिचार्ज राशि (Amount ₹):</label>
                 <div class="input-wrapper">
@@ -270,23 +264,31 @@
 
             <!-- PAYMENT SECTION -->
             <div class="payment-box">
-                <h3><i class="fa-solid fa-wallet"></i> ऑनलाइन पेमेंट करें</h3>
-                <p>रिचार्ज राशि डालने के बाद नीचे दिए गए QR कोड को स्कैन करके पेमेंट करें।</p>
+                <h3><i class="fa-solid fa-wallet"></i> 1. ऑनलाइन पेमेंट करें</h3>
+                <p>राशि डालने के बाद QR कोड को स्कैन करके पेमेंट पूरा करें।</p>
                 
-                <!-- Dynamic QR Code Container -->
                 <div class="qr-code-container">
                     <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=arunbagwan31@ybl%26pn=Arun%26cu=INR" alt="QR Code">
                 </div>
                 
                 <div class="upi-id-wrapper">
-                    <p style="margin: 5px 0; font-size: 0.8rem;">या इस UPI ID पर पैसे भेजें:</p>
                     <span class="upi-id">arunbagwan31@ybl</span>
                 </div>
             </div>
 
+            <!-- SCREENSHOT UPLOAD SECTION -->
+            <div class="form-group" style="background: #f3f4f6; padding: 15px; border-radius: 12px; border: 1px solid #e5e7eb;">
+                <label for="screenshot" style="color: #1f2937;"><i class="fa-solid fa-camera" style="color: #4f46e5; margin-right: 5px;"></i> 2. पेमेंट का स्क्रीनशॉट चुनें:</label>
+                <div class="input-wrapper" style="margin-top: 8px;">
+                    <input type="file" id="screenshot" accept="image/*" required>
+                    <i class="fa-solid fa-file-image"></i>
+                </div>
+                <small style="color: #6b7280; display: block; margin-top: 5px; font-size: 0.75rem;">*व्हाट्सएप पर आर्डर भेजने के साथ यह स्क्रीनशॉट भी भेजना होगा।</small>
+            </div>
+
             <!-- Submit Button -->
             <button type="button" class="btn-submit" onclick="sendOrder()">
-                <span>Payment कर दिया, ऑर्डर भेजें</span>
+                <span>ऑर्डर व्हाट्सएप पर भेजें</span>
                 <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i>
             </button>
         </form>
@@ -297,7 +299,6 @@
     </footer>
 
     <script>
-        // Automatic Dynamic QR Generator
         function updateQRCode() {
             var amount = document.getElementById('amount').value;
             var qrImg = document.getElementById('qrImage');
@@ -318,8 +319,8 @@
             var phone = document.getElementById('phone').value.trim();
             var operator = document.getElementById('operator').value;
             var amount = document.getElementById('amount').value.trim();
+            var screenshot = document.getElementById('screenshot').files[0];
 
-            // Simple validations
             if(name == "" || phone == "" || operator == "" || amount == "") {
                 alert("कृपया सभी जानकारी सही-सही भरें!");
                 return;
@@ -330,12 +331,19 @@
                 return;
             }
 
-            var textMessage = "*नया रिचार्ज ऑर्डर (Paid) आया है!* 💸%0A%0A" +
+            // स्क्रीनशॉट वैलिडेशन
+            if(!screenshot) {
+                alert("कृपया पहले ऑनलाइन पेमेंट करें और उसका स्क्रीनशॉट (Screenshot) यहाँ अपलोड करें!");
+                return;
+            }
+
+            var textMessage = "*नया रिचार्ज ऑर्डर आया है!* 💸%0A%0A" +
                 "*नाम:* " + name + "%0A" +
                 "*मोबाइल नंबर:* " + phone + "%0A" +
                 "*कंपनी (SIM):* " + operator + "%0A" +
                 "*रिचार्ज अमाउंट:* ₹" + amount + "%0A%0A" +
-                "✅ _Grahak ne online payment kar diya hai. Kripya apna bank account check karke recharge karein!_";
+                "📎 *कृपया इस मैसेज के साथ पेमेंट का स्क्रीनशॉट भी सेंड करें।*%0A%0A" +
+                "✅ _बैंक अकाउंट चेक करके कृपया रिचार्ज तुरंत कन्फर्म करें!_";
 
             var whatsappUrl = "https://api.whatsapp.com/send?phone=" + myWhatsAppNumber + "&text=" + textMessage;
             window.open(whatsappUrl, '_blank');
